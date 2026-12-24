@@ -5,9 +5,12 @@ import {
   Query,
   Post,
   Body,
+  UseGuards,
 } from '@nestjs/common';
+
 import { EventsService } from './events.service';
 import { Event } from './interfaces/event.interface';
+import { ApiKeyGuard } from '../common/guards/api-key.guard';
 
 @Controller('events')
 export class EventsController {
@@ -35,6 +38,7 @@ export class EventsController {
   }
 
   @Post()
+  @UseGuards(ApiKeyGuard)
   create(@Body() body: Omit<Event, 'id'>) {
     return this.eventsService.create(body);
   }
