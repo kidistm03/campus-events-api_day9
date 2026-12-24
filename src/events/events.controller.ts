@@ -11,10 +11,10 @@ import {
 import { EventsService } from './events.service';
 import { Event } from './interfaces/event.interface';
 import { ApiKeyGuard } from '../common/guards/api-key.guard';
-
+import { CreateEventDto } from './dto/create-event.dto';
 @Controller('events')
 export class EventsController {
-  constructor(private readonly eventsService: EventsService) {}
+  constructor(private readonly eventsService: EventsService) { }
 
   @Get('upcoming')
   findUpcoming() {
@@ -39,7 +39,7 @@ export class EventsController {
 
   @Post()
   @UseGuards(ApiKeyGuard)
-  create(@Body() body: Omit<Event, 'id'>) {
+  create(@Body() body: CreateEventDto) {
     return this.eventsService.create(body);
   }
 
